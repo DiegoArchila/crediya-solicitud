@@ -1,0 +1,33 @@
+services:
+  postgres-solicitudes:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: root
+      POSTGRES_PASSWORD: Su93rStr0ngP@ssw0rdR00t
+      POSTGRES_DB: crediya_solicitud_db
+    ports:
+      - "5433:5432" 
+    volumes:
+      - crediya_solicitud_data:/var/lib/postgresql/data
+      - ./database:/docker-entrypoint-initdb.d
+    networks:
+      - crediya-red-solicitudes
+
+  pgadmin:
+    image: dpage/pgadmin4
+    environment:
+      PGADMIN_DEFAULT_EMAIL: root@crediya.com
+      PGADMIN_DEFAULT_PASSWORD: admin123
+    ports:
+      - "8083:80"
+    depends_on:
+      - postgres-solicitudes
+    networks:
+      - crediya-red-solicitudes
+
+volumes:
+  crediya_solicitud_data:
+
+networks:
+  crediya-red-solicitudes:
+    driver: bridge
